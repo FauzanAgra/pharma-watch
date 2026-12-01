@@ -1,11 +1,13 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
     ArrowUpFromLine,
+    BookOpenCheck,
     FilePlus2,
     Grid2x2,
     LayoutGrid,
     Pill,
     Radar,
+    ShieldCheck,
     Truck,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
@@ -22,10 +24,12 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as auditLogsIndex } from '@/routes/audit-logs';
 import { index as dispensingIndex } from '@/routes/dispensing';
 import { index as expiryRadarIndex } from '@/routes/expiry-radar';
 import { index as medicinesIndex } from '@/routes/medicines';
 import { index as receivingIndex } from '@/routes/receiving';
+import { index as stockCardIndex } from '@/routes/stock-card';
 import { index as storageLocationsIndex } from '@/routes/storage-locations';
 import { index as suppliersIndex } from '@/routes/suppliers';
 import type { NavItem } from '@/types';
@@ -77,6 +81,23 @@ export function AppSidebar() {
         (sidebarCounts?.expiredCount ?? 0) +
         (sidebarCounts?.criticalCount ?? 0);
 
+    const ledgerAuditNavItems: NavItem[] = [
+        {
+            title: 'Kartu Stok Digital',
+            href: stockCardIndex(),
+            icon: BookOpenCheck,
+        },
+        ...(auth.user?.is_pharmacist
+            ? [
+                  {
+                      title: 'Audit Trail',
+                      href: auditLogsIndex(),
+                      icon: ShieldCheck,
+                  },
+              ]
+            : []),
+    ];
+
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>
@@ -93,6 +114,10 @@ export function AppSidebar() {
 
             <SidebarContent className="gap-3">
                 <NavMain label="Operasional" items={operationalNavItems} />
+                <NavMain
+                    label="Inventaris & Audit"
+                    items={ledgerAuditNavItems}
+                />
                 <NavMain label="Master Data" items={masterNavItems} />
 
                 {atRiskCount > 0 && (

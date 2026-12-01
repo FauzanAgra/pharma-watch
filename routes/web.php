@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DemoSwitcherController;
 use App\Http\Controllers\DispensingController;
@@ -8,6 +9,7 @@ use App\Http\Controllers\GoodsReceiptController;
 use App\Http\Controllers\InvoiceOcrController;
 use App\Http\Controllers\MedicineController;
 use App\Http\Controllers\ShelfInspectorController;
+use App\Http\Controllers\StockCardController;
 use App\Http\Controllers\StorageLocationController;
 use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Auth;
@@ -58,6 +60,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dispensing', [DispensingController::class, 'index'])->name('dispensing.index');
     Route::post('dispensing/preview-fefo', [DispensingController::class, 'preview'])->name('dispensing.preview');
     Route::post('dispensing', [DispensingController::class, 'store'])->name('dispensing.store');
+
+    Route::get('stock-card', [StockCardController::class, 'index'])->name('stock-card.index');
+    Route::get('audit-logs', [AuditLogController::class, 'index'])
+        ->middleware('role:pharmacist')
+        ->name('audit-logs.index');
 });
 
 require __DIR__.'/settings.php';

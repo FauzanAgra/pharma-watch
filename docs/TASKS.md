@@ -1,12 +1,12 @@
 # Project Task Board — PharmaWatch
 
 ## Progress Overview
-- **Status Progress**: 26 / 45 Completed (57.8%)
+- **Status Progress**: 30 / 45 Completed (66.7%)
 - Total Tasks: 45
-- Completed: 26
+- Completed: 30
 - In Progress: 0
 - Blocked: 0
-- Pending: 19
+- Pending: 15
 
 > **Legenda Status:** `[ ]` Pending · `[~]` In Progress · `[x]` Completed · `[!]` Blocked
 
@@ -83,16 +83,16 @@
 
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
-| [ ] | `W1-026` | Bangun halaman `StockCard` (Kartu Stok Digital immutable per obat & filter per batch) (`FR-016`, `NFR-005`) | High | `W1-006`, `W1-015`, `W1-021` | Menampilkan tanggal, tipe mutasi, referensi, masuk/keluar, saldo sebelum-sesudah, & PIC | - |
-| [ ] | `W1-027` | Bangun halaman `AuditLogs` (Global Audit Trail khusus Apoteker dengan filter aksi/petugas) (`FR-017`, `FR-002`) | Medium | `W1-009`, `W1-006` | Hanya dapat diakses `pharmacist`; menampilkan seluruh log mutasi penting (`AC-008`) | - |
+| [x] | `W1-026` | Bangun halaman `StockCard` (Kartu Stok Digital immutable per obat & filter per batch) (`FR-016`, `NFR-005`) | High | `W1-006`, `W1-015`, `W1-021` | Menampilkan tanggal, tipe mutasi, referensi, masuk/keluar, saldo sebelum-sesudah, & PIC | 2026-12-01 |
+| [x] | `W1-027` | Bangun halaman `AuditLogs` (Global Audit Trail khusus Apoteker dengan filter aksi/petugas) (`FR-017`, `FR-002`) | Medium | `W1-009`, `W1-006` | Hanya dapat diakses `pharmacist`; menampilkan seluruh log mutasi penting (`AC-008`) | 2026-12-01 |
 
 ### Module: Wave 1 Testing, Security Audit & Verification
 
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
 | [x] | `W1-028` | Tulis Pest v5 Unit Tests untuk formula `ExpiryClassificationService`, `DeadstockService`, & `PriceIntelligenceService` (`NFR-009`) | High | `W1-018`, `W1-019`, `W1-014` | Semua edge-case batas hari (`0`, `1`, `180`, `181`, `365`, `366`) & burn rate lulus | 2026-12-01 |
-| [ ] | `W1-029` | Tulis Pest v5 Feature Tests untuk `GoodsReceipt`, `InvoiceOcr`, `FefoDispensing`, & `RbacAuthorization` (`NFR-001`, `NFR-009`) | High | `W1-017`, `W1-022`, `W1-027` | Seluruh alur mutasi, penguncian expired, dan batas `403` `warehouse_staff` lulus | - |
-| [ ] | `W1-030` | Verifikasi penuh Wave 1: `php artisan test`, `npx tsc --noEmit`, `npm run build`, & uji alur demo 2 menit (`NFR-006`, `NFR-009`) | High | `W1-025`, `W1-026`, `W1-028`, `W1-029` | Zero test failures, zero TS errors, production build sukses | - |
+| [x] | `W1-029` | Tulis Pest v5 Feature Tests untuk `GoodsReceipt`, `InvoiceOcr`, `FefoDispensing`, & `RbacAuthorization` (`NFR-001`, `NFR-009`) | High | `W1-017`, `W1-022`, `W1-027` | Seluruh alur mutasi, penguncian expired, dan batas `403` `warehouse_staff` lulus | 2026-12-01 |
+| [x] | `W1-030` | Verifikasi penuh Wave 1: `php artisan test`, `npx tsc --noEmit`, `npm run build`, & uji alur demo 2 menit (`NFR-006`, `NFR-009`) | High | `W1-025`, `W1-026`, `W1-028`, `W1-029` | Zero test failures, zero TS errors, production build sukses | 2026-12-01 |
 
 ---
 
