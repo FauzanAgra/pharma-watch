@@ -1,12 +1,12 @@
 # Project Task Board — PharmaWatch
 
 ## Progress Overview
-- **Status Progress**: 23 / 45 Completed (51.1%)
+- **Status Progress**: 26 / 45 Completed (57.8%)
 - Total Tasks: 45
-- Completed: 23
+- Completed: 26
 - In Progress: 0
 - Blocked: 0
-- Pending: 22
+- Pending: 19
 
 > **Legenda Status:** `[ ]` Pending · `[~]` In Progress · `[x]` Completed · `[!]` Blocked
 
@@ -75,9 +75,9 @@
 
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
-| [ ] | `W1-023` | Implementasi `DashboardMetricsService` (4 KPI utama + agregasi Expiry Cliff 12 bulan) (`FR-007`, `FR-008`, `NFR-006`) | High | `W1-018`, `W1-019` | Query agregasi efisien bebas N+1 dan sesuai formula PRD | - |
-| [ ] | `W1-024` | Implementasi `ShelfHeatmapService` & `ShelfInspectorController` (worst-tier rule & occupancy %) (`FR-009`) | High | `W1-013`, `W1-018` | Sel rak menampilkan status terparah & endpoint inspector mengembalikan batch terurut FEFO (`AC-007`) | - |
-| [ ] | `W1-025` | Bangun halaman `Dashboard` Command Center (4 KPI Cards, Recharts Expiry Cliff Chart, 2D Shelf Heatmap + Bin Inspector Drawer) (`FR-007`, `FR-008`, `FR-009`) | High | `W1-023`, `W1-024`, `W1-003` | Klik bar chart memfilter radar; klik sel rak membuka Bin Inspector Drawer tanpa reload | - |
+| [x] | `W1-023` | Implementasi `DashboardMetricsService` (4 KPI utama + agregasi Expiry Cliff 12 bulan) (`FR-007`, `FR-008`, `NFR-006`) | High | `W1-018`, `W1-019` | Query agregasi efisien bebas N+1 dan sesuai formula PRD | 2026-12-01 |
+| [x] | `W1-024` | Implementasi `ShelfHeatmapService` & `ShelfInspectorController` (worst-tier rule & occupancy %) (`FR-009`) | High | `W1-013`, `W1-018` | Sel rak menampilkan status terparah & endpoint inspector mengembalikan batch terurut FEFO (`AC-007`) | 2026-12-01 |
+| [x] | `W1-025` | Bangun halaman `Dashboard` Command Center (4 KPI Cards, Recharts Expiry Cliff Chart, 2D Shelf Heatmap + Bin Inspector Drawer) (`FR-007`, `FR-008`, `FR-009`) | High | `W1-023`, `W1-024`, `W1-003` | Klik bar chart memfilter radar; klik sel rak membuka Bin Inspector Drawer tanpa reload | 2026-12-01 |
 
 ### Module: Digital Stock Card & Global Audit Trail
 

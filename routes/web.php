@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DemoSwitcherController;
 use App\Http\Controllers\DispensingController;
 use App\Http\Controllers\ExpiryRadarController;
 use App\Http\Controllers\GoodsReceiptController;
 use App\Http\Controllers\InvoiceOcrController;
 use App\Http\Controllers\MedicineController;
+use App\Http\Controllers\ShelfInspectorController;
 use App\Http\Controllers\StorageLocationController;
 use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Auth;
@@ -22,7 +24,8 @@ Route::post('/demo/switch-role', [DemoSwitcherController::class, 'switch'])
     ->name('demo.switch-role');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('shelves/{location}/inspector', [ShelfInspectorController::class, 'show'])->name('shelves.inspector');
 
     Route::get('medicines', [MedicineController::class, 'index'])->name('medicines.index');
     Route::post('medicines', [MedicineController::class, 'store'])->name('medicines.store');
