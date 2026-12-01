@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { LayoutGrid } from 'lucide-react';
+import { Grid2x2, LayoutGrid, Pill, Truck } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { DemoRoleSwitcher } from '@/components/demo-role-switcher';
 import { NavMain } from '@/components/nav-main';
@@ -14,13 +14,34 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as medicinesIndex } from '@/routes/medicines';
+import { index as storageLocationsIndex } from '@/routes/storage-locations';
+import { index as suppliersIndex } from '@/routes/suppliers';
 import type { NavItem } from '@/types';
 
-const mainNavItems: NavItem[] = [
+const operationalNavItems: NavItem[] = [
     {
         title: 'Command Center',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+];
+
+const masterNavItems: NavItem[] = [
+    {
+        title: 'Master Obat (SKU)',
+        href: medicinesIndex(),
+        icon: Pill,
+    },
+    {
+        title: 'Supplier (PBF)',
+        href: suppliersIndex(),
+        icon: Truck,
+    },
+    {
+        title: 'Lokasi Rak 2D',
+        href: storageLocationsIndex(),
+        icon: Grid2x2,
     },
 ];
 
@@ -44,11 +65,12 @@ export function AppSidebar() {
                 </SidebarMenu>
             </SidebarHeader>
 
-            <SidebarContent>
-                <NavMain items={mainNavItems} />
+            <SidebarContent className="gap-3">
+                <NavMain label="Operasional" items={operationalNavItems} />
+                <NavMain label="Master Data" items={masterNavItems} />
 
                 {atRiskCount > 0 && (
-                    <div className="mx-3 mt-4 rounded-lg border border-tier-critical-border bg-tier-critical-bg px-3 py-2.5 text-xs group-data-[collapsible=icon]:hidden">
+                    <div className="mx-3 mt-2 rounded-lg border border-tier-critical-border bg-tier-critical-bg px-3 py-2.5 text-xs group-data-[collapsible=icon]:hidden">
                         <div className="flex items-center justify-between font-semibold text-tier-critical-ink">
                             <span>Batch Berisiko (&lt; 6 Bln)</span>
                             <span className="tabular-nums">{atRiskCount}</span>

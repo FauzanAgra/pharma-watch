@@ -1,12 +1,12 @@
 # Project Task Board — PharmaWatch
 
 ## Progress Overview
-- **Status Progress**: 10 / 45 Completed (22.2%)
+- **Status Progress**: 13 / 45 Completed (28.9%)
 - Total Tasks: 45
-- Completed: 10
+- Completed: 13
 - In Progress: 0
 - Blocked: 0
-- Pending: 35
+- Pending: 32
 
 > **Legenda Status:** `[ ]` Pending · `[~]` In Progress · `[x]` Completed · `[!]` Blocked
 
@@ -43,9 +43,9 @@
 
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
-| [ ] | `W1-011` | CRUD Master Obat (`MedicineController`, `MedicinePolicy`, FormRequests, & halaman React) (`FR-004`) | High | `W1-009` | Apoteker bisa tambah/edit/nonaktifkan SKU; Staf Gudang hanya bisa melihat | - |
-| [ ] | `W1-012` | CRUD Master Supplier/PBF termasuk aturan `return_window_days` (`FR-005`) | High | `W1-009` | Apoteker bisa kelola PBF & batas hari retur; validasi `return_window_days > 0` | - |
-| [ ] | `W1-013` | CRUD Master Lokasi Rak 2D & Zona Penyimpanan (`ambient`, `cold_chain`, `controlled`, `quarantine`) (`FR-006`) | Medium | `W1-009` | Koordinat unik `(zone, grid_row, grid_col)` & kapasitas maksimal tervalidasi | - |
+| [x] | `W1-011` | CRUD Master Obat (`MedicineController`, `MedicinePolicy`, FormRequests, & halaman React) (`FR-004`) | High | `W1-009` | Apoteker bisa tambah/edit/nonaktifkan SKU; Staf Gudang hanya bisa melihat | 2026-12-01 |
+| [x] | `W1-012` | CRUD Master Supplier/PBF termasuk aturan `return_window_days` (`FR-005`) | High | `W1-009` | Apoteker bisa kelola PBF & batas hari retur; validasi `return_window_days > 0` | 2026-12-01 |
+| [x] | `W1-013` | CRUD Master Lokasi Rak 2D & Zona Penyimpanan (`ambient`, `cold_chain`, `controlled`, `quarantine`) (`FR-006`) | Medium | `W1-009` | Koordinat unik `(zone, grid_row, grid_col)` & kapasitas maksimal tervalidasi | 2026-12-01 |
 
 ### Module: Smart Multi-Input Receiving, Price Spike & Hybrid AI Scan Faktur
 
