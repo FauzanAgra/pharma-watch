@@ -1,12 +1,12 @@
 # Project Task Board — PharmaWatch
 
 ## Progress Overview
-- **Status Progress**: 17 / 45 Completed (37.8%)
+- **Status Progress**: 21 / 45 Completed (46.7%)
 - Total Tasks: 45
-- Completed: 17
+- Completed: 21
 - In Progress: 0
 - Blocked: 0
-- Pending: 28
+- Pending: 24
 
 > **Legenda Status:** `[ ]` Pending · `[~]` In Progress · `[x]` Completed · `[!]` Blocked
 
@@ -60,9 +60,9 @@
 
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
-| [ ] | `W1-018` | Implementasi `ExpiryClassificationService` (4 tier, `days_until_expiry`, `return_deadline`, `Rupiah-at-Risk`) (`FR-013`) | High | `W1-006` | Klasifikasi tepat: `<=0` expired, `1..180` critical, `181..365` warning, `>365` safe | - |
-| [ ] | `W1-019` | Implementasi `DeadstockService` (burn rate 90 hari + pengurangan antrean batch FEFO lebih awal) (`FR-014`) | High | `W1-018` | Menghitung `projected_waste_qty` & mendeteksi zero-movement >= 30 hari (`AC-006`) | - |
-| [ ] | `W1-020` | Bangun halaman `ExpiryRadar` dengan Segmented Proportional Bar interaktif, filter tier/bulan, & Deadstock Badge (`FR-013`, `FR-014`) | High | `W1-018`, `W1-019` | Tabel batch terkelompok rapi per SKU/batch dengan filter 1-klik dari Segmented Bar | - |
+| [x] | `W1-018` | Implementasi `ExpiryClassificationService` (4 tier, `days_until_expiry`, `return_deadline`, `Rupiah-at-Risk`) (`FR-013`) | High | `W1-006` | Klasifikasi tepat: `<=0` expired, `1..180` critical, `181..365` warning, `>365` safe | 2026-12-01 |
+| [x] | `W1-019` | Implementasi `DeadstockService` (burn rate 90 hari + pengurangan antrean batch FEFO lebih awal) (`FR-014`) | High | `W1-018` | Menghitung `projected_waste_qty` & mendeteksi zero-movement >= 30 hari (`AC-006`) | 2026-12-01 |
+| [x] | `W1-020` | Bangun halaman `ExpiryRadar` dengan Segmented Proportional Bar interaktif, filter tier/bulan, & Deadstock Badge (`FR-013`, `FR-014`) | High | `W1-018`, `W1-019` | Tabel batch terkelompok rapi per SKU/batch dengan filter 1-klik dari Segmented Bar | 2026-12-01 |
 
 ### Module: Smart FEFO Dispensing
 
@@ -90,7 +90,7 @@
 
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
-| [ ] | `W1-028` | Tulis Pest v5 Unit Tests untuk formula `ExpiryClassificationService`, `DeadstockService`, & `PriceIntelligenceService` (`NFR-009`) | High | `W1-018`, `W1-019`, `W1-014` | Semua edge-case batas hari (`0`, `1`, `180`, `181`, `365`, `366`) & burn rate lulus | - |
+| [x] | `W1-028` | Tulis Pest v5 Unit Tests untuk formula `ExpiryClassificationService`, `DeadstockService`, & `PriceIntelligenceService` (`NFR-009`) | High | `W1-018`, `W1-019`, `W1-014` | Semua edge-case batas hari (`0`, `1`, `180`, `181`, `365`, `366`) & burn rate lulus | 2026-12-01 |
 | [ ] | `W1-029` | Tulis Pest v5 Feature Tests untuk `GoodsReceipt`, `InvoiceOcr`, `FefoDispensing`, & `RbacAuthorization` (`NFR-001`, `NFR-009`) | High | `W1-017`, `W1-022`, `W1-027` | Seluruh alur mutasi, penguncian expired, dan batas `403` `warehouse_staff` lulus | - |
 | [ ] | `W1-030` | Verifikasi penuh Wave 1: `php artisan test`, `npx tsc --noEmit`, `npm run build`, & uji alur demo 2 menit (`NFR-006`, `NFR-009`) | High | `W1-025`, `W1-026`, `W1-028`, `W1-029` | Zero test failures, zero TS errors, production build sukses | - |
 

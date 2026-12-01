@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DemoSwitcherController;
+use App\Http\Controllers\ExpiryRadarController;
 use App\Http\Controllers\GoodsReceiptController;
 use App\Http\Controllers\InvoiceOcrController;
 use App\Http\Controllers\MedicineController;
@@ -33,6 +34,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('storage-locations', [StorageLocationController::class, 'index'])->name('storage-locations.index');
     Route::post('storage-locations', [StorageLocationController::class, 'store'])->name('storage-locations.store');
     Route::patch('storage-locations/{storage_location}', [StorageLocationController::class, 'update'])->name('storage-locations.update');
+
+    Route::get('expiry-radar', [ExpiryRadarController::class, 'index'])->name('expiry-radar.index');
 
     Route::get('receiving', [GoodsReceiptController::class, 'index'])->name('receiving.index');
     Route::get('receiving/create', [GoodsReceiptController::class, 'create'])->name('receiving.create');
