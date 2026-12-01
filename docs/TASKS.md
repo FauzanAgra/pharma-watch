@@ -1,12 +1,12 @@
 # Project Task Board — PharmaWatch
 
 ## Progress Overview
-- **Status Progress**: 7 / 45 Completed (15.6%)
+- **Status Progress**: 10 / 45 Completed (22.2%)
 - Total Tasks: 45
-- Completed: 7
+- Completed: 10
 - In Progress: 0
 - Blocked: 0
-- Pending: 38
+- Pending: 35
 
 > **Legenda Status:** `[ ]` Pending · `[~]` In Progress · `[x]` Completed · `[!]` Blocked
 
@@ -35,9 +35,9 @@
 
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
-| [ ] | `W1-008` | Konfigurasi Laravel Fortify (nonaktifkan public register & 2FA untuk MVP) & halaman Login berbahasa Indonesia (`FR-001`) | High | `W1-005`, `W1-003` | Login/logout berfungsi via session & halaman Login menampilkan opsi demo | - |
-| [ ] | `W1-009` | Implementasi Laravel Policies & Middleware RBAC untuk `pharmacist` dan `warehouse_staff` (`FR-002`, `NFR-001`) | High | `W1-008` | `warehouse_staff` mendapat `403` saat akses fitur/endpoint khusus Apoteker | - |
-| [ ] | `W1-010` | Implementasi `DemoSwitcherController` + `EnsureDemoModeEnabled` middleware & 1-Click Role Switcher UI (`FR-003`) | High | `W1-007`, `W1-009` | Switch `Apoteker` ↔ `Staf Gudang` instan saat `PHARMAWATCH_DEMO_MODE=true`, nonaktif saat `false` (`AC-001`) | - |
+| [x] | `W1-008` | Konfigurasi Laravel Fortify (nonaktifkan public register & 2FA untuk MVP) & halaman Login berbahasa Indonesia (`FR-001`) | High | `W1-005`, `W1-003` | Login/logout berfungsi via session & halaman Login menampilkan opsi demo | 2026-12-01 |
+| [x] | `W1-009` | Implementasi Laravel Policies & Middleware RBAC untuk `pharmacist` dan `warehouse_staff` (`FR-002`, `NFR-001`) | High | `W1-008` | `warehouse_staff` mendapat `403` saat akses fitur/endpoint khusus Apoteker | 2026-12-01 |
+| [x] | `W1-010` | Implementasi `DemoSwitcherController` + `EnsureDemoModeEnabled` middleware & 1-Click Role Switcher UI (`FR-003`) | High | `W1-007`, `W1-009` | Switch `Apoteker` ↔ `Staf Gudang` instan saat `PHARMAWATCH_DEMO_MODE=true`, nonaktif saat `false` (`AC-001`) | 2026-12-01 |
 
 ### Module: Master Data (Obat, Supplier, & Lokasi Rak 2D)
 

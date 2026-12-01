@@ -161,17 +161,10 @@ return [
     */
 
     'features' => [
-        Features::registration(),
+        // Public registration, 2FA, and passkeys are disabled for PharmaWatch MVP
+        // per docs/TECH_SPEC.md §8 (internal pharmacy workflow + zero-friction demo).
         Features::resetPasswords(),
         Features::emailVerification(),
-        Features::twoFactorAuthentication([
-            'confirm' => true,
-            'confirmPassword' => true,
-            // 'window' => 0
-        ]),
-        Features::passkeys([
-            'confirmPassword' => true,
-        ]),
     ],
 
 ];
