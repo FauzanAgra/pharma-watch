@@ -241,7 +241,7 @@ export default function DispensingIndex({
                         </span>
                     </div>
 
-                    <div className="space-y-1.5">
+                    <div className="min-w-0 space-y-1.5">
                         <Label htmlFor="medicine_id">Pilih Obat (SKU)</Label>
                         <select
                             id="medicine_id"
@@ -254,7 +254,7 @@ export default function DispensingIndex({
                                         : '',
                                 )
                             }
-                            className="h-10 w-full rounded-[8px] border border-input bg-background px-3 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
+                            className="h-10 w-full min-w-0 max-w-full truncate rounded-[8px] border border-input bg-background px-3 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                         >
                             <option value="">-- Pilih obat --</option>
                             {medicines.map((med) => (

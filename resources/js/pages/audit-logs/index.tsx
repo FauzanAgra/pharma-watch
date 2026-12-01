@@ -106,7 +106,7 @@ export default function AuditLogsIndex({
                     aria-label="Filter jenis aksi"
                     value={filters.action}
                     onChange={(e) => applyFilters({ action: e.target.value })}
-                    className="h-9 rounded-[8px] border border-input bg-background px-3 font-mono text-xs text-foreground lg:w-60"
+                    className="h-9 w-full min-w-0 max-w-full truncate rounded-[8px] border border-input bg-background px-3 font-mono text-xs text-foreground lg:w-60"
                 >
                     <option value="">Semua Aksi Audit</option>
                     {actions.map((act) => (
@@ -126,7 +126,7 @@ export default function AuditLogsIndex({
                                 : '',
                         })
                     }
-                    className="h-9 rounded-[8px] border border-input bg-background px-3 text-sm text-foreground lg:w-56"
+                    className="h-9 w-full min-w-0 max-w-full truncate rounded-[8px] border border-input bg-background px-3 text-sm text-foreground lg:w-56"
                 >
                     <option value="">Semua Petugas</option>
                     {users.map((u) => (
@@ -213,7 +213,7 @@ export default function AuditLogsIndex({
                                                 <TableCell className="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
                                                     {log.created_at}
                                                 </TableCell>
-                                                <TableCell>
+                                                <TableCell className="whitespace-nowrap">
                                                     <div className="text-xs font-semibold text-foreground">
                                                         {log.user_name}
                                                     </div>
@@ -221,21 +221,21 @@ export default function AuditLogsIndex({
                                                         {log.user_role}
                                                     </div>
                                                 </TableCell>
-                                                <TableCell>
+                                                <TableCell className="whitespace-nowrap">
                                                     <span className="rounded-[6px] border border-border bg-muted px-2 py-0.5 font-mono text-[11px] font-semibold text-foreground">
                                                         {log.action}
                                                     </span>
                                                 </TableCell>
-                                                <TableCell className="max-w-[380px] text-xs text-foreground">
+                                                <TableCell className="min-w-[260px] max-w-[420px] whitespace-normal break-words text-xs leading-relaxed text-foreground">
                                                     {log.description}
                                                 </TableCell>
-                                                <TableCell className="font-mono text-xs text-muted-foreground">
+                                                <TableCell className="font-mono text-xs whitespace-nowrap text-muted-foreground">
                                                     {log.auditable_type}
                                                     {log.auditable_id
                                                         ? `#${log.auditable_id}`
                                                         : ''}
                                                 </TableCell>
-                                                <TableCell className="font-mono text-xs text-muted-foreground">
+                                                <TableCell className="font-mono text-xs whitespace-nowrap text-muted-foreground">
                                                     {log.ip_address}
                                                 </TableCell>
                                                 <TableCell className="text-right">

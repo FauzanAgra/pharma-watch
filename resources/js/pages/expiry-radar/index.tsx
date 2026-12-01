@@ -538,7 +538,7 @@ export default function ExpiryRadarIndex({
                         aria-label="Filter zona rak"
                         value={filters.zone}
                         onChange={(e) => applyFilters({ zone: e.target.value })}
-                        className="h-9 rounded-[8px] border border-input bg-background px-3 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
+                        className="h-9 min-w-0 max-w-full truncate rounded-[8px] border border-input bg-background px-3 text-sm text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
                     >
                         <option value="all">Semua Zona Rak</option>
                         {zones.map((z) => (

@@ -232,7 +232,7 @@ export default function StockCardIndex({
                             batch_id: '',
                         })
                     }
-                    className="h-9 rounded-[8px] border border-input bg-background px-3 text-sm text-foreground lg:w-64"
+                    className="h-9 w-full min-w-0 max-w-full truncate rounded-[8px] border border-input bg-background px-3 text-sm text-foreground lg:w-64"
                 >
                     <option value="">Semua Obat (SKU)</option>
                     {medicines.map((m) => (
@@ -253,7 +253,7 @@ export default function StockCardIndex({
                                     : '',
                             })
                         }
-                        className="h-9 rounded-[8px] border border-input bg-background px-3 font-mono text-xs text-foreground lg:w-56"
+                        className="h-9 w-full min-w-0 max-w-full truncate rounded-[8px] border border-input bg-background px-3 font-mono text-xs text-foreground lg:w-56"
                     >
                         <option value="">Semua Batch Obat Ini</option>
                         {batches.map((b) => (
@@ -271,7 +271,7 @@ export default function StockCardIndex({
                     onChange={(e) =>
                         applyFilters({ movement_type: e.target.value })
                     }
-                    className="h-9 rounded-[8px] border border-input bg-background px-3 text-sm text-foreground lg:w-48"
+                    className="h-9 w-full min-w-0 max-w-full truncate rounded-[8px] border border-input bg-background px-3 text-sm text-foreground lg:w-48"
                 >
                     <option value="">Semua Tipe Mutasi</option>
                     {movementTypes.map((t) => (
@@ -405,11 +405,11 @@ export default function StockCardIndex({
                                                 m.unit_price_snapshot,
                                             )}
                                         </TableCell>
-                                        <TableCell className="max-w-[240px]">
+                                        <TableCell className="min-w-[180px] max-w-[260px] whitespace-normal break-words">
                                             <div className="text-xs font-medium text-foreground">
                                                 {m.performed_by}
                                             </div>
-                                            <div className="truncate text-[11px] text-muted-foreground">
+                                            <div className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
                                                 {m.notes}
                                             </div>
                                         </TableCell>

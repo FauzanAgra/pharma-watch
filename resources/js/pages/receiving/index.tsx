@@ -118,7 +118,7 @@ export default function ReceivingIndex({
                                 applyFilters({ supplier_id: e.target.value })
                             }
                             aria-label="Filter Supplier"
-                            className="h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground"
+                            className="h-9 min-w-0 max-w-full truncate rounded-md border border-input bg-card px-3 text-sm text-foreground"
                         >
                             <option value="">Semua Supplier (PBF)</option>
                             {suppliers.map((sup) => (

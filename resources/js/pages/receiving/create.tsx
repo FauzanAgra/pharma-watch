@@ -693,8 +693,8 @@ export default function ReceivingCreate({
 
                         <div className="space-y-5 p-5">
                             {/* Invoice Header */}
-                            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-                                <div className="grid gap-1.5">
+                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <div className="grid min-w-0 gap-1.5 sm:col-span-2">
                                     <Label htmlFor="supplier_id">
                                         Supplier (PBF)
                                     </Label>
@@ -707,7 +707,7 @@ export default function ReceivingCreate({
                                                 Number(e.target.value),
                                             )
                                         }
-                                        className="h-9 rounded-md border border-input bg-card px-2.5 text-sm"
+                                        className="h-9 w-full min-w-0 max-w-full truncate rounded-md border border-input bg-card px-2.5 text-sm"
                                         required
                                     >
                                         <option value="">
@@ -725,7 +725,7 @@ export default function ReceivingCreate({
                                     />
                                 </div>
 
-                                <div className="grid gap-1.5">
+                                <div className="grid min-w-0 gap-1.5">
                                     <Label htmlFor="invoice_number">
                                         No. Faktur PBF
                                     </Label>
@@ -747,7 +747,7 @@ export default function ReceivingCreate({
                                     />
                                 </div>
 
-                                <div className="grid gap-1.5">
+                                <div className="grid min-w-0 gap-1.5">
                                     <Label htmlFor="invoice_date">
                                         Tanggal Faktur
                                     </Label>
@@ -871,7 +871,7 @@ export default function ReceivingCreate({
                                             </div>
 
                                             <div className="grid grid-cols-1 gap-2.5 md:grid-cols-12">
-                                                <div className="grid gap-1 md:col-span-5">
+                                                <div className="grid min-w-0 gap-1 md:col-span-5">
                                                     <Label className="text-xs">
                                                         Obat (SKU)
                                                     </Label>
@@ -887,7 +887,7 @@ export default function ReceivingCreate({
                                                                 ),
                                                             )
                                                         }
-                                                        className="h-9 rounded-md border border-input bg-card px-2 text-xs"
+                                                        className="h-9 w-full min-w-0 max-w-full truncate rounded-md border border-input bg-card px-2 text-xs"
                                                         required
                                                     >
                                                         <option value="">
@@ -1016,7 +1016,7 @@ export default function ReceivingCreate({
                                                     />
                                                 </div>
 
-                                                <div className="grid gap-1 md:col-span-4">
+                                                <div className="grid min-w-0 gap-1 md:col-span-4">
                                                     <Label className="text-xs">
                                                         Lokasi Rak
                                                     </Label>
@@ -1034,7 +1034,7 @@ export default function ReceivingCreate({
                                                                 ),
                                                             )
                                                         }
-                                                        className="h-9 rounded-md border border-input bg-card px-2 text-xs"
+                                                        className="h-9 w-full min-w-0 max-w-full truncate rounded-md border border-input bg-card px-2 text-xs"
                                                         required
                                                     >
                                                         <option value="">
@@ -1057,7 +1057,7 @@ export default function ReceivingCreate({
                                                     />
                                                 </div>
 
-                                                <div className="flex flex-col justify-end text-right md:col-span-3">
+                                                <div className="flex min-w-0 flex-col justify-end text-right md:col-span-3">
                                                     <span className="text-[11px] text-muted-foreground">
                                                         Subtotal
                                                     </span>

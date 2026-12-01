@@ -390,7 +390,7 @@ export default function StorageLocationsIndex({
                         </div>
 
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                            <div className="grid gap-1.5">
+                            <div className="grid min-w-0 gap-1.5">
                                 <Label htmlFor="loc-zone">Zona</Label>
                                 <select
                                     id="loc-zone"
@@ -402,7 +402,7 @@ export default function StorageLocationsIndex({
                                                 .value as ZoneOption['value'],
                                         )
                                     }
-                                    className="h-9 rounded-md border border-input bg-card px-2.5 text-sm"
+                                    className="h-9 w-full min-w-0 max-w-full truncate rounded-md border border-input bg-card px-2.5 text-sm"
                                 >
                                     {zones.map((z) => (
                                         <option key={z.value} value={z.value}>

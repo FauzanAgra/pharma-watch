@@ -143,7 +143,7 @@ export default function PriceIntelligenceIndex({
                                 e.target.value &&
                                 selectMedicine(Number(e.target.value))
                             }
-                            className="h-9 rounded-[8px] border border-input bg-background px-3 text-xs font-medium text-foreground"
+                            className="h-9 min-w-0 max-w-full truncate rounded-[8px] border border-input bg-background px-3 text-xs font-medium text-foreground sm:max-w-[280px]"
                         >
                             {comparisons.map((c) => (
                                 <option

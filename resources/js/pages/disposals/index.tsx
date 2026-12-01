@@ -354,13 +354,13 @@ export default function DisposalsIndex({
                                                 </div>
                                             )}
                                         </TableCell>
-                                        <TableCell className="max-w-[240px] text-xs">
+                                        <TableCell className="min-w-[200px] max-w-[260px] whitespace-normal break-words text-xs">
                                             {row.disposal_method ? (
                                                 <>
-                                                    <div className="truncate font-medium text-foreground">
+                                                    <div className="font-medium leading-snug text-foreground">
                                                         {row.disposal_method}
                                                     </div>
-                                                    <div className="text-[11px] text-muted-foreground">
+                                                    <div className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
                                                         Saksi:{' '}
                                                         {row.witness_name} (
                                                         {row.witness_role})

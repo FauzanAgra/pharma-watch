@@ -220,7 +220,7 @@ export default function MedicinesIndex({
                                 applyFilters({ category: e.target.value })
                             }
                             aria-label="Filter Kategori"
-                            className="h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground"
+                            className="h-9 min-w-0 max-w-full truncate rounded-md border border-input bg-card px-3 text-sm text-foreground"
                         >
                             <option value="">Semua Kategori</option>
                             {categories.map((cat) => (
@@ -396,7 +396,7 @@ export default function MedicinesIndex({
             </div>
 
             <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-                <DialogContent className="sm:max-w-[540px]">
+                <DialogContent className="sm:max-w-[580px]">
                     <DialogHeader>
                         <DialogTitle>
                             {editing
@@ -527,7 +527,7 @@ export default function MedicinesIndex({
                         </div>
 
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                            <div className="grid gap-1.5">
+                            <div className="grid min-w-0 gap-1.5">
                                 <Label htmlFor="storage_requirement">
                                     Syarat Penyimpanan
                                 </Label>
@@ -543,7 +543,7 @@ export default function MedicinesIndex({
                                                 | 'controlled',
                                         )
                                     }
-                                    className="h-9 rounded-md border border-input bg-card px-3 text-sm"
+                                    className="h-9 w-full min-w-0 max-w-full truncate rounded-md border border-input bg-card px-3 text-sm"
                                 >
                                     <option value="ambient">
                                         Rak Reguler (15–25°C)
@@ -560,7 +560,7 @@ export default function MedicinesIndex({
                                 />
                             </div>
 
-                            <div className="grid gap-1.5">
+                            <div className="grid min-w-0 gap-1.5">
                                 <Label htmlFor="default_location_id">
                                     Rak Default
                                 </Label>
@@ -573,7 +573,7 @@ export default function MedicinesIndex({
                                             e.target.value,
                                         )
                                     }
-                                    className="h-9 rounded-md border border-input bg-card px-3 text-sm"
+                                    className="h-9 w-full min-w-0 max-w-full truncate rounded-md border border-input bg-card px-3 text-sm"
                                 >
                                     <option value="">Belum ditentukan</option>
                                     {locations.map((loc) => (

@@ -263,7 +263,7 @@ export default function ReturnsIndex({
                                                 {row.supplier_code}
                                             </div>
                                         </TableCell>
-                                        <TableCell>
+                                        <TableCell className="min-w-[200px] max-w-[280px] whitespace-normal break-words">
                                             <div className="text-xs font-semibold text-foreground">
                                                 {row.medicine_name}
                                             </div>
@@ -271,7 +271,7 @@ export default function ReturnsIndex({
                                                 {row.batch_number} · ED{' '}
                                                 {row.expired_at}
                                             </div>
-                                            <div className="mt-0.5 max-w-[240px] truncate text-[11px] text-muted-foreground">
+                                            <div className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
                                                 {row.reason}
                                             </div>
                                         </TableCell>
@@ -386,7 +386,7 @@ export default function ReturnsIndex({
                     </DialogHeader>
 
                     <form onSubmit={submitDraft} className="space-y-4">
-                        <div className="space-y-1.5">
+                        <div className="min-w-0 space-y-1.5">
                             <Label htmlFor="medicine_batch_id">
                                 Batch Eligible Return Window
                             </Label>
@@ -400,7 +400,7 @@ export default function ReturnsIndex({
                                             : '',
                                     )
                                 }
-                                className="h-10 w-full rounded-[8px] border border-input bg-background px-3 text-sm"
+                                className="h-10 w-full min-w-0 max-w-full truncate rounded-[8px] border border-input bg-background px-3 text-sm"
                             >
                                 <option value="">-- Pilih batch --</option>
                                 {eligibleBatches.map((b) => (
