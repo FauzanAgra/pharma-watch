@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DemoSwitcherController;
+use App\Http\Controllers\DispensingController;
 use App\Http\Controllers\ExpiryRadarController;
 use App\Http\Controllers\GoodsReceiptController;
 use App\Http\Controllers\InvoiceOcrController;
@@ -50,6 +51,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('receiving.temp-invoice');
     Route::get('receiving/{goodsReceipt}/invoice', [GoodsReceiptController::class, 'streamInvoice'])
         ->name('receiving.stream-invoice');
+
+    Route::get('dispensing', [DispensingController::class, 'index'])->name('dispensing.index');
+    Route::post('dispensing/preview-fefo', [DispensingController::class, 'preview'])->name('dispensing.preview');
+    Route::post('dispensing', [DispensingController::class, 'store'])->name('dispensing.store');
 });
 
 require __DIR__.'/settings.php';

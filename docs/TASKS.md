@@ -1,12 +1,12 @@
 # Project Task Board — PharmaWatch
 
 ## Progress Overview
-- **Status Progress**: 21 / 45 Completed (46.7%)
+- **Status Progress**: 23 / 45 Completed (51.1%)
 - Total Tasks: 45
-- Completed: 21
+- Completed: 23
 - In Progress: 0
 - Blocked: 0
-- Pending: 24
+- Pending: 22
 
 > **Legenda Status:** `[ ]` Pending · `[~]` In Progress · `[x]` Completed · `[!]` Blocked
 
@@ -68,8 +68,8 @@
 
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
-| [ ] | `W1-021` | Implementasi `FefoDispensingService` (`previewAllocation` & `dispense` dengan `lockForUpdate()`, skip expired) (`FR-015`, `NFR-004`) | High | `W1-018` | Batch expired terkunci, pengeluaran memotong `expired_at ASC` & split multi-batch akurat (`AC-004`, `AC-005`) | - |
-| [ ] | `W1-022` | Bangun halaman `Dispensing` dengan Live FEFO Allocation Preview & riwayat pengeluaran terbaru (`FR-015`) | High | `W1-021` | Staf melihat rincian batch yang akan terpotong sebelum konfirmasi simpan | - |
+| [x] | `W1-021` | Implementasi `FefoDispensingService` (`previewAllocation` & `dispense` dengan `lockForUpdate()`, skip expired) (`FR-015`, `NFR-004`) | High | `W1-018` | Batch expired terkunci, pengeluaran memotong `expired_at ASC` & split multi-batch akurat (`AC-004`, `AC-005`) | 2026-12-01 |
+| [x] | `W1-022` | Bangun halaman `Dispensing` dengan Live FEFO Allocation Preview & riwayat pengeluaran terbaru (`FR-015`) | High | `W1-021` | Staf melihat rincian batch yang akan terpotong sebelum konfirmasi simpan | 2026-12-01 |
 
 ### Module: Command Center Dashboard & 2D Shelf Heatmap
 

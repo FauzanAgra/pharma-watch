@@ -1,5 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
+    ArrowUpFromLine,
     FilePlus2,
     Grid2x2,
     LayoutGrid,
@@ -21,6 +22,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as dispensingIndex } from '@/routes/dispensing';
 import { index as expiryRadarIndex } from '@/routes/expiry-radar';
 import { index as medicinesIndex } from '@/routes/medicines';
 import { index as receivingIndex } from '@/routes/receiving';
@@ -43,6 +45,11 @@ const operationalNavItems: NavItem[] = [
         title: 'Penerimaan & AI OCR',
         href: receivingIndex(),
         icon: FilePlus2,
+    },
+    {
+        title: 'Pengeluaran FEFO',
+        href: dispensingIndex(),
+        icon: ArrowUpFromLine,
     },
 ];
 
