@@ -1,8 +1,10 @@
-import { Head, router } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import {
     AlertTriangle,
     Calendar,
     Clock,
+    Download,
+    List,
     Lock,
     MapPin,
     PackageX,
@@ -10,9 +12,14 @@ import {
     Search,
     ShieldAlert,
     TrendingDown,
+    Undo2,
     X,
 } from 'lucide-react';
 import { useState } from 'react';
+import {
+    ExpiryCalendarView,
+    type CalendarDayBucket,
+} from '@/components/expiry-calendar-view';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -23,7 +30,11 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { index as expiryRadarIndex } from '@/routes/expiry-radar';
+import {
+    exportMethod as expiryRadarExport,
+    index as expiryRadarIndex,
+} from '@/routes/expiry-radar';
+import { index as returnsIndex } from '@/routes/returns';
 
 type ExpiryTierKey = 'expired' | 'critical' | 'warning' | 'safe';
 
@@ -88,6 +99,7 @@ interface TierBucket {
 
 interface Props {
     batches: RadarBatchRow[];
+    calendarDays: CalendarDayBucket[];
     summary: {
         total_batches: number;
         filtered_batches: number;
@@ -190,12 +202,14 @@ function formatExpiryCountdown(days: number): string {
 
 export default function ExpiryRadarIndex({
     batches,
+    calendarDays,
     summary,
     zones,
     activeLocation,
     filters,
 }: Props) {
     const [searchText, setSearchText] = useState(filters.search);
+    const [viewMode, setViewMode] = useState<'list' | 'calendar'>('list');
 
     const applyFilters = (patch: Partial<Props['filters']>) => {
         const next = {
@@ -250,7 +264,7 @@ export default function ExpiryRadarIndex({
             <Head title="Expiry Radar & Deadstock Intelligence" />
 
             {/* Header */}
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                     <h1 className="text-2xl font-bold tracking-tight text-foreground">
                         Expiry Radar & Deadstock Intelligence
@@ -261,12 +275,46 @@ export default function ExpiryRadarIndex({
                         90 hari.
                     </p>
                 </div>
-                <div className="text-xs font-medium text-muted-foreground tabular-nums">
-                    Menampilkan{' '}
-                    <span className="font-semibold text-foreground">
-                        {summary.filtered_batches}
-                    </span>{' '}
-                    dari {summary.total_batches} batch aktif/karantina
+                <div className="flex flex-wrap items-center gap-2">
+                    <div className="inline-flex rounded-[8px] border border-border bg-card p-0.5">
+                        <button
+                            type="button"
+                            onClick={() => setViewMode('list')}
+                            className={`inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-1 text-xs font-semibold transition-colors ${
+                                viewMode === 'list'
+                                    ? 'bg-primary text-primary-foreground'
+                                    : 'text-muted-foreground hover:text-foreground'
+                            }`}
+                        >
+                            <List className="h-3.5 w-3.5" />
+                            Daftar Batch ({summary.filtered_batches})
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setViewMode('calendar')}
+                            className={`inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-1 text-xs font-semibold transition-colors ${
+                                viewMode === 'calendar'
+                                    ? 'bg-primary text-primary-foreground'
+                                    : 'text-muted-foreground hover:text-foreground'
+                            }`}
+                        >
+                            <Calendar className="h-3.5 w-3.5" />
+                            Kalender Kadaluarsa
+                        </button>
+                    </div>
+                    <Button asChild variant="outline" size="sm">
+                        <a
+                            href={expiryRadarExport.url({
+                                query:
+                                    filters.tier && filters.tier !== 'all'
+                                        ? { tier: filters.tier }
+                                        : {},
+                            })}
+                        >
+                            <Download className="mr-1.5 h-3.5 w-3.5" />
+                            Export CSV
+                        </a>
+                    </Button>
                 </div>
             </div>
 
@@ -584,7 +632,16 @@ export default function ExpiryRadarIndex({
                 </div>
             )}
 
-            {/* Main Batch Table */}
+            {/* Calendar View vs Main Batch Table */}
+            {viewMode === 'calendar' ? (
+                <ExpiryCalendarView
+                    calendarDays={calendarDays}
+                    onSelectMonth={(monthKey) => {
+                        setViewMode('list');
+                        applyFilters({ month: monthKey });
+                    }}
+                />
+            ) : (
             <div className="overflow-hidden rounded-[10px] border border-border bg-card">
                 {batches.length === 0 ? (
                     <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
@@ -773,6 +830,20 @@ export default function ExpiryRadarIndex({
                                                         —
                                                     </span>
                                                 )}
+                                                {batch.is_return_eligible && (
+                                                    <Link
+                                                        href={returnsIndex.url({
+                                                            query: {
+                                                                batch_id:
+                                                                    batch.id,
+                                                            },
+                                                        })}
+                                                        className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline"
+                                                    >
+                                                        <Undo2 className="h-3 w-3" />
+                                                        Ajukan Retur
+                                                    </Link>
+                                                )}
                                             </TableCell>
 
                                             {/* Deadstock Radar */}
@@ -834,6 +905,7 @@ export default function ExpiryRadarIndex({
                     </div>
                 )}
             </div>
+            )}
         </div>
     );
 }

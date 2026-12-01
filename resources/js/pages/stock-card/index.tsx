@@ -3,6 +3,7 @@ import {
     ArrowDownLeft,
     ArrowUpRight,
     BookOpenCheck,
+    Download,
     Lock,
     RotateCcw,
     Search,
@@ -18,7 +19,10 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { index as stockCardIndex } from '@/routes/stock-card';
+import {
+    exportMethod as stockCardExport,
+    index as stockCardIndex,
+} from '@/routes/stock-card';
 
 interface MovementRow {
     id: number;
@@ -142,10 +146,35 @@ export default function StockCardIndex({
                         pemusnahan per batch.
                     </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 self-start rounded-[6px] border border-border bg-card px-2.5 py-1 text-xs font-medium text-muted-foreground sm:self-auto">
-                    <Lock className="h-3.5 w-3.5 text-primary" />
-                    Ledger Append-Only (Tidak dapat diedit/hapus)
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-border bg-card px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                        <Lock className="h-3.5 w-3.5 text-primary" />
+                        Append-Only
+                    </span>
+                    <Button asChild variant="outline" size="sm">
+                        <a
+                            href={stockCardExport.url({
+                                query: {
+                                    ...(filters.medicine_id !== ''
+                                        ? { medicine_id: filters.medicine_id }
+                                        : {}),
+                                    ...(filters.batch_id !== ''
+                                        ? { batch_id: filters.batch_id }
+                                        : {}),
+                                    ...(filters.movement_type !== ''
+                                        ? {
+                                              movement_type:
+                                                  filters.movement_type,
+                                          }
+                                        : {}),
+                                },
+                            })}
+                        >
+                            <Download className="mr-1.5 h-3.5 w-3.5" />
+                            Export CSV
+                        </a>
+                    </Button>
+                </div>
             </div>
 
             {/* Summary Strip */}

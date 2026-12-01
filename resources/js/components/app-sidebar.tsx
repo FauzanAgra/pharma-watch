@@ -3,12 +3,15 @@ import {
     ArrowUpFromLine,
     BookOpenCheck,
     FilePlus2,
+    Flame,
     Grid2x2,
     LayoutGrid,
+    LineChart,
     Pill,
     Radar,
     ShieldCheck,
     Truck,
+    Undo2,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { DemoRoleSwitcher } from '@/components/demo-role-switcher';
@@ -26,9 +29,12 @@ import {
 import { dashboard } from '@/routes';
 import { index as auditLogsIndex } from '@/routes/audit-logs';
 import { index as dispensingIndex } from '@/routes/dispensing';
+import { index as disposalsIndex } from '@/routes/disposals';
 import { index as expiryRadarIndex } from '@/routes/expiry-radar';
 import { index as medicinesIndex } from '@/routes/medicines';
+import { index as priceIntelligenceIndex } from '@/routes/price-intelligence';
 import { index as receivingIndex } from '@/routes/receiving';
+import { index as returnsIndex } from '@/routes/returns';
 import { index as stockCardIndex } from '@/routes/stock-card';
 import { index as storageLocationsIndex } from '@/routes/storage-locations';
 import { index as suppliersIndex } from '@/routes/suppliers';
@@ -54,6 +60,16 @@ const operationalNavItems: NavItem[] = [
         title: 'Pengeluaran FEFO',
         href: dispensingIndex(),
         icon: ArrowUpFromLine,
+    },
+    {
+        title: 'Retur Supplier (PBF)',
+        href: returnsIndex(),
+        icon: Undo2,
+    },
+    {
+        title: 'Karantina & Pemusnahan',
+        href: disposalsIndex(),
+        icon: Flame,
     },
 ];
 
@@ -86,6 +102,11 @@ export function AppSidebar() {
             title: 'Kartu Stok Digital',
             href: stockCardIndex(),
             icon: BookOpenCheck,
+        },
+        {
+            title: 'Intelijen Harga PBF',
+            href: priceIntelligenceIndex(),
+            icon: LineChart,
         },
         ...(auth.user?.is_pharmacist
             ? [

@@ -59,6 +59,8 @@ pnpm-debug.log*
 # --- Local Test Uploads & Invoices ---
 /storage/app/private/invoices/*
 !/storage/app/private/invoices/.gitkeep
+/storage/app/private/disposals/*
+!/storage/app/private/disposals/.gitkeep
 /storage/app/public/uploads/*
 !/storage/app/public/uploads/.gitkeep
 

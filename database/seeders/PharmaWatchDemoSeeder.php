@@ -3,17 +3,21 @@
 namespace Database\Seeders;
 
 use App\Enums\BatchStatus;
+use App\Enums\DisposalStatus;
 use App\Enums\InputMethod;
 use App\Enums\MovementType;
+use App\Enums\ReturnStatus;
 use App\Enums\StorageZone;
 use App\Enums\UserRole;
 use App\Models\AuditLog;
+use App\Models\DisposalRecord;
 use App\Models\GoodsReceipt;
 use App\Models\Medicine;
 use App\Models\MedicineBatch;
 use App\Models\StockMovement;
 use App\Models\StorageLocation;
 use App\Models\Supplier;
+use App\Models\SupplierReturn;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
@@ -441,6 +445,65 @@ class PharmaWatchDemoSeeder extends Seeder
                 'ip_address' => '127.0.0.1',
                 'user_agent' => 'PharmaWatchSeeder/1.0',
                 'created_at' => $now->copy()->subDays($daysAgo)->setTime(8, 0),
+            ]);
+        }
+
+        // 6. Wave 2 Sample Data: 1 Draft Supplier Return & 1 Quarantined Disposal Record
+        $eligibleReturnBatch = MedicineBatch::query()
+            ->with('supplier')
+            ->where('status', BatchStatus::Active->value)
+            ->where('current_qty', '>=', 10)
+            ->whereDate('expired_at', '>', $now->copy()->addDays(100)->toDateString())
+            ->whereDate('expired_at', '<=', $now->copy()->addDays(155)->toDateString())
+            ->orderBy('expired_at')
+            ->first();
+
+        if ($eligibleReturnBatch && ! SupplierReturn::query()->exists()) {
+            $retQty = min(10, (int) $eligibleReturnBatch->current_qty);
+            SupplierReturn::query()->create([
+                'return_number' => 'RET-'.$now->format('Ym').'-0001',
+                'supplier_id' => $eligibleReturnBatch->supplier_id,
+                'medicine_batch_id' => $eligibleReturnBatch->id,
+                'quantity' => $retQty,
+                'estimated_value' => round($retQty * (float) $eligibleReturnBatch->unit_price, 2),
+                'status' => ReturnStatus::Draft,
+                'reason' => 'Mendekati batas return window PBF — diajukan untuk penyelamatan aset.',
+                'requested_by' => $staff->id,
+            ]);
+        }
+
+        $quarantinedBatch = MedicineBatch::query()
+            ->where('status', BatchStatus::Quarantined->value)
+            ->where('current_qty', '>', 0)
+            ->first();
+
+        if ($quarantinedBatch && ! DisposalRecord::query()->exists()) {
+            $bapNumber = 'BAP-'.$now->format('Ym').'-0001';
+            $disposal = DisposalRecord::query()->create([
+                'disposal_number' => $bapNumber,
+                'medicine_batch_id' => $quarantinedBatch->id,
+                'quantity' => $quarantinedBatch->current_qty,
+                'loss_value' => round($quarantinedBatch->current_qty * (float) $quarantinedBatch->unit_price, 2),
+                'status' => DisposalStatus::Quarantined,
+                'notes' => 'Batch expired sudah dipisahkan ke Zona Karantina menunggu jadwal pemusnahan Apoteker.',
+                'quarantined_by' => $staff->id,
+                'quarantined_at' => $now->copy()->subDays(2),
+            ]);
+
+            StockMovement::query()->create([
+                'medicine_id' => $quarantinedBatch->medicine_id,
+                'medicine_batch_id' => $quarantinedBatch->id,
+                'movement_type' => MovementType::QuarantineMove,
+                'quantity_delta' => 0,
+                'balance_before' => $quarantinedBatch->current_qty,
+                'balance_after' => $quarantinedBatch->current_qty,
+                'unit_price_snapshot' => (float) $quarantinedBatch->unit_price,
+                'reference_type' => DisposalRecord::class,
+                'reference_id' => $disposal->id,
+                'reference_number' => $bapNumber,
+                'performed_by' => $staff->id,
+                'notes' => 'Pemindahan ke Zona Karantina Q-01',
+                'occurred_at' => $now->copy()->subDays(2),
             ]);
         }
     }

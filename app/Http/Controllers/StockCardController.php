@@ -7,8 +7,10 @@ use App\Models\Medicine;
 use App\Models\MedicineBatch;
 use App\Models\StockMovement;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class StockCardController extends Controller
 {
@@ -103,5 +105,67 @@ class StockCardController extends Controller
                 'search' => $search,
             ],
         ]);
+    }
+
+    public function exportCsv(Request $request): StreamedResponse
+    {
+        $medicineId = $request->integer('medicine_id');
+        $batchId = $request->integer('batch_id');
+        $movementType = trim((string) $request->query('movement_type', ''));
+
+        $movements = StockMovement::query()
+            ->with(['medicine:id,sku,name,base_unit', 'batch:id,batch_number,expired_at', 'performer:id,name'])
+            ->when($medicineId > 0, fn ($q) => $q->where('medicine_id', $medicineId))
+            ->when($batchId > 0, fn ($q) => $q->where('medicine_batch_id', $batchId))
+            ->when($movementType !== '', fn ($q) => $q->where('movement_type', $movementType))
+            ->orderByDesc('occurred_at')
+            ->orderByDesc('id')
+            ->limit(1000)
+            ->get();
+
+        $filename = 'pharmawatch-kartu-stok-'.Carbon::today()->format('Ymd').'.csv';
+
+        return response()->streamDownload(function () use ($movements): void {
+            $handle = fopen('php://output', 'w');
+            if ($handle === false) {
+                return;
+            }
+
+            fwrite($handle, "\xEF\xBB\xBF");
+
+            fputcsv($handle, [
+                'Waktu',
+                'Tipe Mutasi',
+                'No. Referensi',
+                'SKU',
+                'Nama Obat',
+                'No. Batch',
+                'Perubahan Qty',
+                'Saldo Sebelum',
+                'Saldo Sesudah',
+                'Harga Snapshot (Rp)',
+                'Petugas',
+                'Catatan',
+            ]);
+
+            foreach ($movements as $m) {
+                fputcsv($handle, [
+                    $m->occurred_at->format('Y-m-d H:i:s'),
+                    $m->movement_type->label(),
+                    $m->reference_number ?? '',
+                    $m->medicine?->sku ?? '',
+                    $m->medicine?->name ?? '',
+                    $m->batch?->batch_number ?? '',
+                    $m->quantity_delta,
+                    $m->balance_before,
+                    $m->balance_after,
+                    number_format((float) $m->unit_price_snapshot, 2, '.', ''),
+                    $m->performer?->name ?? '',
+                    $m->notes ?? '',
+                ]);
+            }
+
+            fclose($handle);
+        }, $filename, ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 }

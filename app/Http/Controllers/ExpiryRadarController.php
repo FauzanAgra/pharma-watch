@@ -14,6 +14,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ExpiryRadarController extends Controller
 {
@@ -196,8 +197,31 @@ class ExpiryRadarController extends Controller
             ? StorageLocation::query()->whereKey($locationId)->first(['id', 'code', 'name'])
             : null;
 
+        // Build monthly calendar map (YYYY-MM => daily expiry counts & values) for W2-007
+        $calendarDays = [];
+        foreach ($enriched as $row) {
+            $dateKey = $row['expired_at'];
+            if (! isset($calendarDays[$dateKey])) {
+                $calendarDays[$dateKey] = [
+                    'date' => $dateKey,
+                    'month' => $row['expiry_month'],
+                    'batch_count' => 0,
+                    'total_qty' => 0,
+                    'total_value' => 0.0,
+                    'worst_tier' => $row['expiry_tier'],
+                ];
+            }
+            $calendarDays[$dateKey]['batch_count']++;
+            $calendarDays[$dateKey]['total_qty'] += $row['current_qty'];
+            $calendarDays[$dateKey]['total_value'] = round($calendarDays[$dateKey]['total_value'] + $row['stock_value'], 2);
+            if (ExpiryTier::from($row['expiry_tier'])->severity() > ExpiryTier::from($calendarDays[$dateKey]['worst_tier'])->severity()) {
+                $calendarDays[$dateKey]['worst_tier'] = $row['expiry_tier'];
+            }
+        }
+
         return Inertia::render('expiry-radar/index', [
             'batches' => $filtered,
+            'calendarDays' => array_values($calendarDays),
             'summary' => [
                 'total_batches' => count($enriched),
                 'filtered_batches' => count($filtered),
@@ -222,5 +246,78 @@ class ExpiryRadarController extends Controller
                 'location_id' => $locationId ?: '',
             ],
         ]);
+    }
+
+    public function exportCsv(Request $request): StreamedResponse
+    {
+        $today = Carbon::today();
+        $tierFilter = (string) $request->query('tier', 'all');
+
+        $batches = MedicineBatch::query()
+            ->with(['medicine:id,sku,name,category,base_unit', 'supplier:id,code,name,return_window_days', 'storageLocation:id,code,name'])
+            ->whereIn('status', [BatchStatus::Active->value, BatchStatus::Quarantined->value])
+            ->where('current_qty', '>', 0)
+            ->orderBy('expired_at')
+            ->orderBy('id')
+            ->get();
+
+        $deadstockMap = $this->deadstockService->evaluateBatches($batches, $today);
+        $filename = 'pharmawatch-expiry-radar-'.$today->format('Ymd').'.csv';
+
+        return response()->streamDownload(function () use ($batches, $deadstockMap, $today, $tierFilter): void {
+            $handle = fopen('php://output', 'w');
+            if ($handle === false) {
+                return;
+            }
+
+            // UTF-8 BOM for clean Excel import
+            fwrite($handle, "\xEF\xBB\xBF");
+
+            fputcsv($handle, [
+                'SKU',
+                'Nama Obat',
+                'No. Batch',
+                'Rak',
+                'Supplier (PBF)',
+                'Tanggal ED',
+                'Sisa Hari',
+                'Tier Kadaluarsa',
+                'Stok Tersedia',
+                'Satuan',
+                'Harga Satuan (Rp)',
+                'Nilai Aset (Rp)',
+                'Batas Retur PBF',
+                'Risiko Deadstock',
+                'Proyeksi Terbuang',
+            ]);
+
+            foreach ($batches as $batch) {
+                $eval = $this->expiryService->evaluateBatch($batch, $today);
+                if ($tierFilter !== 'all' && $tierFilter !== '' && $eval['expiry_tier']->value !== $tierFilter) {
+                    continue;
+                }
+                $ds = $deadstockMap[$batch->id] ?? null;
+
+                fputcsv($handle, [
+                    $batch->medicine?->sku ?? '',
+                    $batch->medicine?->name ?? '',
+                    $batch->batch_number,
+                    $batch->storageLocation?->code ?? '',
+                    $batch->supplier?->name ?? '',
+                    $batch->expired_at->toDateString(),
+                    $eval['days_until_expiry'],
+                    $eval['expiry_tier']->label(),
+                    $batch->current_qty,
+                    $batch->medicine?->base_unit ?? '',
+                    number_format((float) $batch->unit_price, 2, '.', ''),
+                    number_format($eval['stock_value'], 2, '.', ''),
+                    $eval['return_deadline'] ?? '',
+                    ($ds['is_deadstock_risk'] ?? false) ? 'Ya' : 'Tidak',
+                    $ds['projected_waste_qty'] ?? 0,
+                ]);
+            }
+
+            fclose($handle);
+        }, $filename, ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 }

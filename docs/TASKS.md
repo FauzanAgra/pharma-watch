@@ -1,12 +1,12 @@
 # Project Task Board — PharmaWatch
 
 ## Progress Overview
-- **Status Progress**: 30 / 45 Completed (66.7%)
+- **Status Progress**: 40 / 45 Completed (88.9%)
 - Total Tasks: 45
-- Completed: 30
+- Completed: 40
 - In Progress: 0
 - Blocked: 0
-- Pending: 15
+- Pending: 5
 
 > **Legenda Status:** `[ ]` Pending · `[~]` In Progress · `[x]` Completed · `[!]` Blocked
 
@@ -102,36 +102,36 @@
 
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
-| [ ] | `W2-001` | Migrasi & Model `supplier_returns` + `SupplierReturnService` & `SupplierReturnPolicy` (`FR-018`) | High | `W1-030` | Validasi retur dalam *return window* & transaksi atomik `return_out` saat disetujui | - |
-| [ ] | `W2-002` | Bangun UI Pengajuan & Approval Retur PBF serta aksi cepat dari Expiry Radar (`FR-018`) | High | `W2-001` | Staf bisa ajukan draft; hanya Apoteker yang bisa approve/reject | - |
-| [ ] | `W2-003` | Template Blade DomPDF `nota-retur.blade.php` & endpoint `GET /returns/{return}/pdf` + Pest test (`FR-018`) | High | `W2-002` | PDF Nota Retur PBF tergenerate rapi & teruji | - |
+| [x] | `W2-001` | Migrasi & Model `supplier_returns` + `SupplierReturnService` & `SupplierReturnPolicy` (`FR-018`) | High | `W1-030` | Validasi retur dalam *return window* & transaksi atomik `return_out` saat disetujui | 2026-12-01 |
+| [x] | `W2-002` | Bangun UI Pengajuan & Approval Retur PBF serta aksi cepat dari Expiry Radar (`FR-018`) | High | `W2-001` | Staf bisa ajukan draft; hanya Apoteker yang bisa approve/reject | 2026-12-01 |
+| [x] | `W2-003` | Template Blade DomPDF `nota-retur.blade.php` & endpoint `GET /returns/{return}/pdf` + Pest test (`FR-018`) | High | `W2-002` | PDF Nota Retur PBF tergenerate rapi & teruji | 2026-12-01 |
 
 ### Module: Karantina & Berita Acara Pemusnahan PDF
 
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
-| [ ] | `W2-004` | Migrasi & Model `disposal_records` + `DisposalService` & `DisposalRecordPolicy` (`FR-019`) | High | `W1-030` | Alur `quarantine_move` -> `disposal_out` atomik dengan upload bukti foto di disk `private` | - |
-| [ ] | `W2-005` | Bangun UI Karantina & Eksekusi Pemusnahan (input metode, saksi, & bukti foto) (`FR-019`) | High | `W2-004` | Batch expired dapat dikarantina dan dimusnahkan oleh Apoteker | - |
-| [ ] | `W2-006` | Template Blade DomPDF `berita-acara-pemusnahan.blade.php` & endpoint `GET /disposals/{disposal}/pdf` + Pest test (`FR-019`) | High | `W2-005` | PDF Berita Acara Pemusnahan memuat daftar batch, nilai kerugian, & saksi | - |
+| [x] | `W2-004` | Migrasi & Model `disposal_records` + `DisposalService` & `DisposalRecordPolicy` (`FR-019`) | High | `W1-030` | Alur `quarantine_move` -> `disposal_out` atomik dengan upload bukti foto di disk `private` | 2026-12-01 |
+| [x] | `W2-005` | Bangun UI Karantina & Eksekusi Pemusnahan (input metode, saksi, & bukti foto) (`FR-019`) | High | `W2-004` | Batch expired dapat dikarantina dan dimusnahkan oleh Apoteker | 2026-12-01 |
+| [x] | `W2-006` | Template Blade DomPDF `berita-acara-pemusnahan.blade.php` & endpoint `GET /disposals/{disposal}/pdf` + Pest test (`FR-019`) | High | `W2-005` | PDF Berita Acara Pemusnahan memuat daftar batch, nilai kerugian, & saksi | 2026-12-01 |
 
 ### Module: Expiry Calendar View
 
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
-| [ ] | `W2-007` | Tambahkan tab **Kalender Kadaluarsa** bulanan pada modul Expiry Radar (`FR-020`) | Medium | `W1-020` | Kalender menampilkan jumlah batch & nominal per tanggal/bulan dengan klik filter | - |
+| [x] | `W2-007` | Tambahkan tab **Kalender Kadaluarsa** bulanan pada modul Expiry Radar (`FR-020`) | Medium | `W1-020` | Kalender menampilkan jumlah batch & nominal per tanggal/bulan dengan klik filter | 2026-12-01 |
 
 ### Module: Supplier & Price Intelligence
 
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
-| [ ] | `W2-008` | Bangun halaman Perbandingan Harga Supplier (PBF) & Grafik Histori Harga per Obat (`FR-021`) | Medium | `W1-014`, `W1-012` | Menampilkan perbandingan harga beli antar PBF & tren kenaikan harga | - |
+| [x] | `W2-008` | Bangun halaman Perbandingan Harga Supplier (PBF) & Grafik Histori Harga per Obat (`FR-021`) | Medium | `W1-014`, `W1-012` | Menampilkan perbandingan harga beli antar PBF & tren kenaikan harga | 2026-12-01 |
 
 ### Module: Export Laporan & Wave 2 QA
 
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
-| [ ] | `W2-009` | Implementasi Export CSV untuk laporan Expiry Radar & Kartu Stok (`FR-022`) | Low | `W1-020`, `W1-026` | File CSV terunduh valid dengan format UTF-8 BOM ramah Excel | - |
-| [ ] | `W2-010` | Jalankan regression suite Pest v5 Wave 1+2, `tsc --noEmit`, & `npm run build` (`NFR-009`) | High | `W2-003`, `W2-006`, `W2-007`, `W2-008`, `W2-009` | Seluruh fitur Wave 1 & 2 lulus verifikasi tanpa regresi | - |
+| [x] | `W2-009` | Implementasi Export CSV untuk laporan Expiry Radar & Kartu Stok (`FR-022`) | Low | `W1-020`, `W1-026` | File CSV terunduh valid dengan format UTF-8 BOM ramah Excel | 2026-12-01 |
+| [x] | `W2-010` | Jalankan regression suite Pest v5 Wave 1+2, `tsc --noEmit`, & `npm run build` (`NFR-009`) | High | `W2-003`, `W2-006`, `W2-007`, `W2-008`, `W2-009` | Seluruh fitur Wave 1 & 2 lulus verifikasi tanpa regresi | 2026-12-01 |
 
 ---
 
