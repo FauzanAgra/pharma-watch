@@ -23,6 +23,9 @@
 !/storage/framework/cache/data/.gitignore
 /storage/framework/views/*
 !/storage/framework/views/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/testing/
 /bootstrap/cache/*.php
 .env
 .env.*

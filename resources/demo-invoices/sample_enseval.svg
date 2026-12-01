@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 370" width="600" height="370">
+  <rect width="600" height="370" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" rx="8"/>
+  <rect x="0" y="0" width="600" height="72" fill="#0369A1" rx="8"/>
+  <rect x="0" y="60" width="600" height="12" fill="#0369A1"/>
+  <text x="28" y="34" font-family="sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">PT ENSEVAL PUTERA MEGATRADING</text>
+  <text x="28" y="54" font-family="sans-serif" font-size="11" fill="#E0F2FE">FAKTUR COLD CHAIN (2–8°C) · Kawasan Industri Pulogadung</text>
+  <text x="572" y="34" text-anchor="end" font-family="monospace" font-size="13" font-weight="700" fill="#FFFFFF">PBF-ENS</text>
+  <text x="572" y="54" text-anchor="end" font-family="sans-serif" font-size="11" fill="#E0F2FE">Batas Retur: H-90 Hari</text>
+  <text x="28" y="106" font-family="sans-serif" font-size="11" font-weight="700" fill="#475569">NAMA OBAT</text>
+  <text x="285" y="106" font-family="sans-serif" font-size="11" font-weight="700" fill="#475569">BATCH</text>
+  <text x="425" y="106" font-family="sans-serif" font-size="11" font-weight="700" fill="#475569">QTY</text>
+  <text x="572" y="106" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#475569">HARGA SATUAN</text>
+  <rect x="20" y="120" width="560" height="50" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="28" y="140" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F172A">1. Insulin Glargine 100 IU/mL Pen (2–8°C)</text>
+  <text x="285" y="140" font-family="monospace" font-size="11" fill="#0F172A">INS-2612C</text>
+  <text x="425" y="140" font-family="monospace" font-size="12" fill="#0F172A">20</text>
+  <text x="572" y="140" text-anchor="end" font-family="monospace" font-size="12" font-weight="700" fill="#C2410C">Rp 189.000</text>
+  <text x="285" y="158" font-family="monospace" font-size="10" fill="#A16207">OCR 83% · Lonjakan Harga &gt;10%</text>
+  <rect x="20" y="182" width="560" height="44" rx="5" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+  <text x="28" y="201" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F172A">2. Probiotik Lacto-B Sachet Box</text>
+  <text x="285" y="201" font-family="monospace" font-size="11" fill="#0F172A">PRB-2612E</text>
+  <text x="425" y="201" font-family="monospace" font-size="12" fill="#0F172A">25</text>
+  <text x="572" y="201" text-anchor="end" font-family="monospace" font-size="12" font-weight="700" fill="#0F172A">Rp 65.000</text>
+  <text x="285" y="218" font-family="monospace" font-size="10" fill="#047857">OCR 96% · Terverifikasi</text>
+  <rect x="20" y="238" width="560" height="44" rx="5" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+  <text x="28" y="257" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F172A">3. Cefixime Trihydrate 200mg Kapsul</text>
+  <text x="285" y="257" font-family="monospace" font-size="11" fill="#0F172A">CFX-2612E</text>
+  <text x="425" y="257" font-family="monospace" font-size="12" fill="#0F172A">30</text>
+  <text x="572" y="257" text-anchor="end" font-family="monospace" font-size="12" font-weight="700" fill="#0F172A">Rp 42.500</text>
+  <text x="285" y="274" font-family="monospace" font-size="10" fill="#047857">OCR 98% · Terverifikasi</text>
+  <line x1="28" y1="305" x2="572" y2="305" stroke="#CBD5E1"/>
+  <text x="28" y="336" font-family="sans-serif" font-size="11" fill="#64748B">Dokumen Contoh Faktur Hybrid Demo · PharmaWatch</text>
+  <text x="572" y="336" text-anchor="end" font-family="monospace" font-size="14" font-weight="700" fill="#0F172A">TOTAL Rp 6.680.000</text>
+</svg>

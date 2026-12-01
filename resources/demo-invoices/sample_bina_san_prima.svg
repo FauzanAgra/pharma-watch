@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 370" width="600" height="370">
+  <rect width="600" height="370" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" rx="8"/>
+  <rect x="0" y="0" width="600" height="72" fill="#0F766E" rx="8"/>
+  <rect x="0" y="60" width="600" height="12" fill="#0F766E"/>
+  <text x="28" y="34" font-family="sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">PT BINA SAN PRIMA</text>
+  <text x="28" y="54" font-family="sans-serif" font-size="11" fill="#CCFBF1">DISTRIBUTOR FARMASI · Jl. Soekarno Hatta No. 412, Bandung</text>
+  <text x="572" y="34" text-anchor="end" font-family="monospace" font-size="13" font-weight="700" fill="#FFFFFF">PBF-BSP</text>
+  <text x="572" y="54" text-anchor="end" font-family="sans-serif" font-size="11" fill="#CCFBF1">Batas Retur: H-60 Hari</text>
+  <text x="28" y="106" font-family="sans-serif" font-size="11" font-weight="700" fill="#475569">NAMA OBAT</text>
+  <text x="285" y="106" font-family="sans-serif" font-size="11" font-weight="700" fill="#475569">BATCH</text>
+  <text x="425" y="106" font-family="sans-serif" font-size="11" font-weight="700" fill="#475569">QTY</text>
+  <text x="572" y="106" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#475569">HARGA SATUAN</text>
+  <rect x="20" y="120" width="560" height="50" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="28" y="140" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F172A">1. Omeprazole 20mg Kapsul Strip</text>
+  <text x="285" y="140" font-family="monospace" font-size="11" fill="#0F172A">OMP-2612B</text>
+  <text x="425" y="140" font-family="monospace" font-size="12" fill="#0F172A">30</text>
+  <text x="572" y="140" text-anchor="end" font-family="monospace" font-size="12" font-weight="700" fill="#C2410C">Rp 29.500</text>
+  <text x="285" y="158" font-family="monospace" font-size="10" fill="#A16207">OCR 78% · Cek Harga &gt;10%</text>
+  <rect x="20" y="182" width="560" height="50" rx="5" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="28" y="201" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F172A">2. Salbutamol Nebulizer 2.5mg Ampul</text>
+  <text x="285" y="201" font-family="monospace" font-size="11" fill="#0F172A">SAL-2612S</text>
+  <text x="425" y="201" font-family="monospace" font-size="12" fill="#0F172A">20</text>
+  <text x="572" y="201" text-anchor="end" font-family="monospace" font-size="12" font-weight="700" fill="#0F172A">Rp 33.500</text>
+  <text x="285" y="218" font-family="monospace" font-size="10" fill="#C2410C">Peringatan · ED Pendek (&lt; 6 Bln)</text>
+  <rect x="20" y="242" width="560" height="44" rx="5" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+  <text x="28" y="261" font-family="sans-serif" font-size="12" font-weight="700" fill="#0F172A">3. Antasida Doen Suspensi 60mL Botol</text>
+  <text x="285" y="261" font-family="monospace" font-size="11" fill="#0F172A">ANT-2612B</text>
+  <text x="425" y="261" font-family="monospace" font-size="12" fill="#0F172A">25</text>
+  <text x="572" y="261" text-anchor="end" font-family="monospace" font-size="12" font-weight="700" fill="#0F172A">Rp 15.200</text>
+  <text x="285" y="278" font-family="monospace" font-size="10" fill="#047857">OCR 97% · Terverifikasi</text>
+  <line x1="28" y1="308" x2="572" y2="308" stroke="#CBD5E1"/>
+  <text x="28" y="338" font-family="sans-serif" font-size="11" fill="#64748B">Dokumen Contoh Faktur Hybrid Demo · PharmaWatch</text>
+  <text x="572" y="338" text-anchor="end" font-family="monospace" font-size="14" font-weight="700" fill="#0F172A">TOTAL Rp 1.935.000</text>
+</svg>

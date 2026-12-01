@@ -1,12 +1,12 @@
 # Project Task Board — PharmaWatch
 
 ## Progress Overview
-- **Status Progress**: 13 / 45 Completed (28.9%)
+- **Status Progress**: 17 / 45 Completed (37.8%)
 - Total Tasks: 45
-- Completed: 13
+- Completed: 17
 - In Progress: 0
 - Blocked: 0
-- Pending: 32
+- Pending: 28
 
 > **Legenda Status:** `[ ]` Pending · `[~]` In Progress · `[x]` Completed · `[!]` Blocked
 
@@ -51,10 +51,10 @@
 
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
-| [ ] | `W1-014` | Implementasi `PriceIntelligenceService` & endpoint `POST /receiving/check-price` (`FR-012`) | High | `W1-006`, `W1-009` | Mengembalikan persentase perubahan harga & flag warning jika naik `> 10%` | - |
-| [ ] | `W1-015` | Implementasi `GoodsReceiptService` (`DB::transaction`, subtotal/total, mutasi `in`, audit log, validasi duplikat faktur) (`FR-010`, `NFR-004`) | High | `W1-011`, `W1-012`, `W1-013`, `W1-014` | Multi-row faktur tersimpan atomik, `total_amount` akurat, duplikat `(supplier_id, invoice_number)` ditolak (`AC-002`) | - |
-| [ ] | `W1-016` | Implementasi `InvoiceOcrService` (Gemini Vision API timeout 15s + 3 contoh faktur PBF bawaan + private upload streaming) (`FR-011`, `NFR-002`, `NFR-003`) | High | `W1-002`, `W1-009` | Sample demo & upload gambar mengembalikan JSON terstruktur + file privat terlindungi Policy | - |
-| [ ] | `W1-017` | Bangun UI Smart Multi-Input Receiving + 50/50 Split-View Evidence Viewer & Live Price Spike Badge (`FR-010`, `FR-011`, `FR-012`) | High | `W1-015`, `W1-016` | Klik 1 contoh faktur mengisi baris multi-input + highlight pratinjau kiri & warning harga (`AC-003`) | - |
+| [x] | `W1-014` | Implementasi `PriceIntelligenceService` & endpoint `POST /receiving/check-price` (`FR-012`) | High | `W1-006`, `W1-009` | Mengembalikan persentase perubahan harga & flag warning jika naik `> 10%` | 2026-12-01 |
+| [x] | `W1-015` | Implementasi `GoodsReceiptService` (`DB::transaction`, subtotal/total, mutasi `in`, audit log, validasi duplikat faktur) (`FR-010`, `NFR-004`) | High | `W1-011`, `W1-012`, `W1-013`, `W1-014` | Multi-row faktur tersimpan atomik, `total_amount` akurat, duplikat `(supplier_id, invoice_number)` ditolak (`AC-002`) | 2026-12-01 |
+| [x] | `W1-016` | Implementasi `InvoiceOcrService` (Gemini Vision API timeout 15s + 3 contoh faktur PBF bawaan + private upload streaming) (`FR-011`, `NFR-002`, `NFR-003`) | High | `W1-002`, `W1-009` | Sample demo & upload gambar mengembalikan JSON terstruktur + file privat terlindungi Policy | 2026-12-01 |
+| [x] | `W1-017` | Bangun UI Smart Multi-Input Receiving + 50/50 Split-View Evidence Viewer & Live Price Spike Badge (`FR-010`, `FR-011`, `FR-012`) | High | `W1-015`, `W1-016` | Klik 1 contoh faktur mengisi baris multi-input + highlight pratinjau kiri & warning harga (`AC-003`) | 2026-12-01 |
 
 ### Module: Expiry Radar (3+1 Tier) & Deadstock Intelligence
 

@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Grid2x2, LayoutGrid, Pill, Truck } from 'lucide-react';
+import { FilePlus2, Grid2x2, LayoutGrid, Pill, Truck } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { DemoRoleSwitcher } from '@/components/demo-role-switcher';
 import { NavMain } from '@/components/nav-main';
@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import { index as medicinesIndex } from '@/routes/medicines';
+import { index as receivingIndex } from '@/routes/receiving';
 import { index as storageLocationsIndex } from '@/routes/storage-locations';
 import { index as suppliersIndex } from '@/routes/suppliers';
 import type { NavItem } from '@/types';
@@ -24,6 +25,11 @@ const operationalNavItems: NavItem[] = [
         title: 'Command Center',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Penerimaan & AI OCR',
+        href: receivingIndex(),
+        icon: FilePlus2,
     },
 ];
 

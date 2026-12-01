@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\DemoSwitcherController;
+use App\Http\Controllers\GoodsReceiptController;
+use App\Http\Controllers\InvoiceOcrController;
 use App\Http\Controllers\MedicineController;
 use App\Http\Controllers\StorageLocationController;
 use App\Http\Controllers\SupplierController;
@@ -31,6 +33,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('storage-locations', [StorageLocationController::class, 'index'])->name('storage-locations.index');
     Route::post('storage-locations', [StorageLocationController::class, 'store'])->name('storage-locations.store');
     Route::patch('storage-locations/{storage_location}', [StorageLocationController::class, 'update'])->name('storage-locations.update');
+
+    Route::get('receiving', [GoodsReceiptController::class, 'index'])->name('receiving.index');
+    Route::get('receiving/create', [GoodsReceiptController::class, 'create'])->name('receiving.create');
+    Route::post('receiving', [GoodsReceiptController::class, 'store'])->name('receiving.store');
+    Route::post('receiving/check-price', [GoodsReceiptController::class, 'checkPrice'])->name('receiving.check-price');
+    Route::post('receiving/ocr-scan', [InvoiceOcrController::class, 'scan'])
+        ->middleware('throttle:10,1')
+        ->name('receiving.ocr-scan');
+    Route::get('receiving/demo-samples/{sampleId}', [InvoiceOcrController::class, 'sampleAsset'])
+        ->name('receiving.demo-sample-asset');
+    Route::get('receiving/temp-invoice', [GoodsReceiptController::class, 'streamTempInvoice'])
+        ->name('receiving.temp-invoice');
+    Route::get('receiving/{goodsReceipt}/invoice', [GoodsReceiptController::class, 'streamInvoice'])
+        ->name('receiving.stream-invoice');
 });
 
 require __DIR__.'/settings.php';
