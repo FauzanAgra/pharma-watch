@@ -1,12 +1,12 @@
 # Project Task Board — PharmaWatch
 
 ## Progress Overview
-- **Status Progress**: 3 / 45 Completed (6.7%)
+- **Status Progress**: 7 / 45 Completed (15.6%)
 - Total Tasks: 45
-- Completed: 3
+- Completed: 7
 - In Progress: 0
 - Blocked: 0
-- Pending: 42
+- Pending: 38
 
 > **Legenda Status:** `[ ]` Pending · `[~]` In Progress · `[x]` Completed · `[!]` Blocked
 
@@ -26,10 +26,10 @@
 
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
-| [ ] | `W1-004` | Buat PHP 8.4 Backed Enums (`UserRole`, `ExpiryTier`, `BatchStatus`, `MovementType`, `StorageZone`) | High | `W1-001` | Seluruh enum memiliki label Bahasa Indonesia & helper warna/status konsisten | - |
-| [ ] | `W1-005` | Buat migrasi & Eloquent Models untuk tabel master (`users` + role/is_active, `suppliers`, `storage_locations`, `medicines`) sesuai `ERD.md` | High | `W1-002`, `W1-004` | `php artisan migrate` sukses dengan seluruh unique & check constraints MySQL 8.0 | - |
-| [ ] | `W1-006` | Buat migrasi & Eloquent Models untuk tabel transaksi/ledger (`goods_receipts`, `medicine_batches`, `stock_movements`, `audit_logs`) sesuai `ERD.md` | High | `W1-005` | Composite indexes (`idx_batches_fefo`, dll.) & FK `RESTRICT` terpasang valid | - |
-| [ ] | `W1-007` | Buat `PharmaWatchDemoSeeder` (2 akun demo, 4 PBF, 14+ rak 2D, 25+ obat, 50+ batch 4-tier, histori 6 bulan) (`FR-003`) | High | `W1-006` | `php artisan db:seed` mengisi data skenario expired, deadline retur, deadstock, & safe | - |
+| [x] | `W1-004` | Buat PHP 8.4 Backed Enums (`UserRole`, `ExpiryTier`, `BatchStatus`, `MovementType`, `StorageZone`) | High | `W1-001` | Seluruh enum memiliki label Bahasa Indonesia & helper warna/status konsisten | 2026-12-01 |
+| [x] | `W1-005` | Buat migrasi & Eloquent Models untuk tabel master (`users` + role/is_active, `suppliers`, `storage_locations`, `medicines`) sesuai `ERD.md` | High | `W1-002`, `W1-004` | `php artisan migrate` sukses dengan seluruh unique & check constraints MySQL 8.0 | 2026-12-01 |
+| [x] | `W1-006` | Buat migrasi & Eloquent Models untuk tabel transaksi/ledger (`goods_receipts`, `medicine_batches`, `stock_movements`, `audit_logs`) sesuai `ERD.md` | High | `W1-005` | Composite indexes (`idx_batches_fefo`, dll.) & FK `RESTRICT` terpasang valid | 2026-12-01 |
+| [x] | `W1-007` | Buat `PharmaWatchDemoSeeder` (2 akun demo, 4 PBF, 14+ rak 2D, 25+ obat, 50+ batch 4-tier, histori 6 bulan) (`FR-003`) | High | `W1-006` | `php artisan db:seed` mengisi data skenario expired, deadline retur, deadstock, & safe | 2026-12-01 |
 
 ### Module: Authentication, RBAC & Zero-Friction Demo Mode
 
