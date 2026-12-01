@@ -1,10 +1,10 @@
 # Project Task Board — PharmaWatch
 
 ## Progress Overview
-- **Status Progress**: 2 / 45 Completed (4.4%)
+- **Status Progress**: 3 / 45 Completed (6.7%)
 - Total Tasks: 45
-- Completed: 2
-- In Progress: 1
+- Completed: 3
+- In Progress: 0
 - Blocked: 0
 - Pending: 42
 
@@ -19,7 +19,7 @@
 | Status | ID | Task | Priority | Dependencies | Acceptance Criteria | Completed Date |
 | :-: | --- | --- | --- | --- | --- | :-: |
 | [x] | `W1-001` | Inisialisasi proyek Laravel 13 Official React Starter Kit (`laravel/react-starter-kit`), Pest v5, & `barryvdh/laravel-dompdf` | High | - | Aplikasi boot bersih, `php artisan --version` Laravel 13, `npm run build` sukses | 2026-12-01 |
-| [~] | `W1-002` | Konfigurasi `.env.example`, koneksi MySQL 8.0 strict mode, & `config/pharmawatch.php` (`NFR-003`) | High | `W1-001` | Koneksi MySQL 8.0 terverifikasi & seluruh parameter threshold/demo terbaca | - |
+| [x] | `W1-002` | Konfigurasi `.env.example`, koneksi MySQL 8.0 strict mode, & `config/pharmawatch.php` (`NFR-003`) | High | `W1-001` | Koneksi MySQL 8.0 terverifikasi & seluruh parameter threshold/demo terbaca | 2026-12-01 |
 | [x] | `W1-003` | Setup Tailwind CSS v4 `@theme` tokens (Opsi A: *Clinical Mint & Crisp Ledger*) & komponen dasar shadcn/ui (`NFR-007`, `NFR-008`) | High | `W1-001` | Theme tokens aktif, `tabular-nums` & komponen dasar (Card, Badge, Sheet, Table) siap | 2026-12-01 |
 
 ### Module: Database Schema, Enums & Rich Portfolio Seeder
