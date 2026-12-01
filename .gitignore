@@ -1,0 +1,91 @@
+# ==============================================================================
+# PharmaWatch — Anti-Bloat .gitignore
+# ==============================================================================
+# Prinsip:
+# - Code, konfigurasi, migrasi, seeder, test, dan dokumen blueprint inti
+#   (docs/PRD.md, ERD.md, TECH_SPEC.md, TASKS.md, DESIGN.md, STITCH_PROMPTS.md,
+#   docs/adr/, AGENTS.md, README.md) TETAP di-track oleh Git.
+# - Referensi desain mentah, export Stitch, prototype sementara, file media/desain
+#   berat, dump database, upload lokal, dan folder scratch/agent DI-IGNORE.
+# ==============================================================================
+
+# --- Laravel 13 / Composer / PHP / Testing ---
+/vendor/
+/public/storage
+/public/hot
+/public/build/
+/storage/*.key
+/storage/pail
+/storage/logs/*.log
+/storage/framework/cache/data/*
+!/storage/framework/cache/data/.gitignore
+/bootstrap/cache/*.php
+.env
+.env.*
+!.env.example
+.phpunit.result.cache
+/coverage/
+Homestead.json
+Homestead.yaml
+auth.json
+
+# --- Node / Vite / Laravel Wayfinder Auto-Generated Files ---
+/node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+/resources/js/actions/
+/resources/js/routes/
+/resources/js/wayfinder/
+
+# --- Design References, Raw Exports & Local Prototypes (Anti-Bloat) ---
+/docs/ref_design/
+/docs/stitch_export/
+/docs/prototypes/
+/docs/prototype/
+/references/
+/scratch/
+/tmp/
+
+# --- Local Test Uploads & Invoices ---
+/storage/app/private/invoices/*
+!/storage/app/private/invoices/.gitkeep
+/storage/app/public/uploads/*
+!/storage/app/public/uploads/.gitkeep
+
+# --- Heavy Binary / Design / Archive / Database Dump / Video Files ---
+*.psd
+*.ai
+*.fig
+*.sketch
+*.xd
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# --- AI Agent Local Configs, Local Overrides, IDE & OS Files ---
+.gemini/
+.claude/
+.cursor/
+.windsurf/
+.aider*
+*.local.md
+AGENTS.local.md
+CLAUDE.local.md
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
